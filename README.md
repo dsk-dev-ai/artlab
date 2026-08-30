@@ -108,6 +108,10 @@ python -m pytest
 
 Tested on Python 3.8–3.12 via GitHub Actions.
 
+## Sponsor
+
+Like `artlab`? Keep the terminal artsy for free by [becoming a sponsor](https://github.com/sponsors/dsk-dev-ai) on GitHub 💜.
+
 ---
 
 <div align="center">
