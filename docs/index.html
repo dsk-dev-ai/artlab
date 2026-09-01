@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>artlab — ASCII art in your terminal</title>
+<meta name="description" content="Bundled retro art, big block-letter text, rainbow colors, and animation. Zero dependencies. Python 3.8+.">
+<style>
+  :root { --accent: #ea4aaa; --accent2: #22c55e; --bg: #0d1117; --panel: #161b22; --border: #21262d; --text: #e6edf3; --muted: #8b949e; --code-bg: #0a0e14; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  nav .container { display: flex; align-items: center; gap: 20px; height: 56px; }
+  nav .logo { font-weight: 700; font-size: 17px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  nav .logo .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+  nav a.link { color: var(--muted); font-size: 14px; }
+  nav a.link:hover { color: var(--text); text-decoration: none; }
+  nav .right { margin-left: auto; color: var(--muted); font-size: 13px; }
+
+  header.hero { padding: 64px 0 40px; text-align: center; }
+  header.hero h1 { font-size: 42px; margin: 0 0 12px; letter-spacing: -.02em; }
+  header.hero .tag { color: var(--accent2); font-weight: 600; }
+  header.hero p.lead { color: var(--muted); font-size: 18px; margin: 0 auto; max-width: 640px; }
+  header.hero .cta { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; transition: transform .08s ease; }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0d1117; }
+  .btn.ghost { border: 1px solid var(--border); color: var(--text); }
+  .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  .badges img { border-radius: 6px; }
+
+  section { padding: 40px 0; }
+  section h2 { font-size: 26px; margin: 0 0 20px; letter-spacing: -.01em; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  section h3 { font-size: 19px; margin: 28px 0 10px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; transition: border-color .15s ease; }
+  .card:hover { border-color: var(--accent); }
+  .card .ic { font-size: 22px; }
+  .card h4 { margin: 8px 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace; line-height: 1.55; }
+  code { font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace; }
+  :not(pre) > code { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: .88em; }
+
+  .install { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .install .prompt { color: var(--accent2); font-weight: 600; }
+  .install .cmd { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--text); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* ascii art showcase */
+  .art { text-align: center; }
+  .art pre { display: inline-block; text-align: left; margin: 10px auto; color: var(--accent); }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 0 48px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer .hearts { color: #ea4aaa; }
+  footer a { color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/"><span class="dot"></span> artlab</a>
+    <a class="link" href="#features">Features</a>
+    <a class="link" href="#usage">Usage</a>
+    <a class="link" href="#gallery">Gallery</a>
+    <span class="right">v1.0.1 · MIT · ZERO deps</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <h1>ASCII art in <span class="tag">your terminal</span> 🎨</h1>
+    <p class="lead">Bundled retro art, big block-letter text, rainbow colors, and animation. Because the terminal deserves a little personality.</p>
+    <div class="cta">
+      <a class="btn primary" href="#usage">Get started</a>
+      <a class="btn ghost" href="https://github.com/dsk-dev-ai/artlab">GitHub</a>
+    </div>
+    <div class="badges">
+      <img src="https://img.shields.io/badge/dependencies-ZERO-22c55e?style=flat-square" alt="zero deps">
+      <img src="https://img.shields.io/pypi/v/artlab?style=flat-square" alt="pypi version">
+      <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <h2>Why artlab?</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">🤖</div><h4>Bundled ASCII art</h4><p>Robots, cats, dragons, unicorns, yoda, octopuses, hearts and more.</p></div>
+      <div class="card"><div class="ic">🔠</div><h4>Block-letter text</h4><p>Print any word big, <code>figlet</code>-style, with zero dependencies.</p></div>
+      <div class="card"><div class="ic">🌈</div><h4>Rainbow &amp; colors</h4><p>256-color palettes, or dims down for your pipelines.</p></div>
+      <div class="card"><div class="ic">🎬</div><h4>Animation</h4><p>Reveal art with a slick frame-by-frame intro.</p></div>
+      <div class="card"><div class="ic">🧹</div><h4>Zero dependencies</h4><p>Pure Python stdlib. No install drama.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="container">
+    <h2>Install</h2>
+    <div class="install"><span class="prompt">$</span><span class="cmd">pip install artlab</span></div>
+  </div>
+</section>
+
+<section id="usage">
+  <div class="container">
+    <h2>Usage</h2>
+<pre><code>artlab                  # show a random piece
+artlab cat              # show a specific piece
+artlab -l               # list everything
+artlab --text "SHIP IT" # print big block text
+artlab -t artlab -c cyan
+artlab robot -c green   # force a palette
+artlab unicorn -a       # animate the reveal
+artlab robot --no-color # no color (for scripts / piping)</code></pre>
+    <h3>Options</h3>
+    <table>
+      <tr><th>Flag</th><th>Description</th></tr>
+      <tr><td><code>-l, --list</code></td><td>List all available pieces</td></tr>
+      <tr><td><code>-r, --random</code></td><td>Show a random piece</td></tr>
+      <tr><td><code>-t, --text TEXT</code></td><td>Render text as big block letters</td></tr>
+      <tr><td><code>-c, --color</code></td><td>Palette: <code>rainbow</code>, <code>green</code>, <code>cyan</code>, <code>magenta</code>, <code>none</code></td></tr>
+      <tr><td><code>-w, --width N</code></td><td>Pad art to a fixed width</td></tr>
+      <tr><td><code>--no-center</code></td><td>Don't center the art</td></tr>
+      <tr><td><code>-a, --animate</code></td><td>Reveal the art with an animation</td></tr>
+      <tr><td><code>--no-color</code></td><td>Disable color output</td></tr>
+      <tr><td><code>--version</code></td><td>Print version</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <h2>Gallery</h2>
+    <p style="color:var(--muted)">Run <code>artlab</code> to see a random piece, or <code>artlab -l</code> to browse the full library.</p>
+    <div class="art">
+<pre>
+   /\_/\
+  ( o.o )
+   > ^ &lt;
+  /     \
+  \_____/  meow
+</pre>
+    </div>
+    <p style="color:var(--muted);text-align:center;font-size:14px">Everything is bundled — no API, no network, no nonsense.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>artlab</strong> · because the terminal deserves art · <span class="hearts">❤️</span> free &amp; open source · MIT</p>
+    <p><a href="https://github.com/dsk-dev-ai/artlab">GitHub</a> · <a href="https://pypi.org/project/artlab/">PyPI</a> · <a href="https://github.com/sponsors/dsk-dev-ai">Sponsor</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
