@@ -15,7 +15,9 @@ import time
 # --------------------------------------------------------------------------
 
 ART = {
-    "robot": r"""        .-""" + """""" + r""".
+    "robot": r"""        .-"""
+    + """"""
+    + r""".
       .'_________'.
      /   _    _    \
     |  (o)  (o)   |
@@ -146,7 +148,8 @@ _F = ["#######", "##     ", "#####  ", "##     ", "##     "]
 _C = [" ##### ", "##     ", "##     ", "##     ", " ##### "]
 
 _FONT = {
-    "0": _O, "1": ["  ##  ", " ####  ", "   ##  ", "   ##  ", "  ## "],
+    "0": _O,
+    "1": ["  ##  ", " ####  ", "   ##  ", "   ##  ", "  ## "],
     "2": [" #### ", "     ##", " #### ", "##    ", "##### "],
     "3": [" #### ", "     ##", " #### ", "     ##", " #### "],
     "4": ["##  ##", "##  ##", "#######", "    ##", "    ##"],
@@ -164,11 +167,32 @@ _FONT = {
 
 # Assign letters to their glyphs
 for _char, _glyph in [
-    ("A", _A), ("B", _B), ("C", _C), ("D", _D), ("E", _E), ("F", _F),
-    ("G", _G), ("H", _H), ("I", _I), ("J", _J), ("K", _K), ("L", _L),
-    ("M", _M), ("N", _N), ("O", _O), ("P", _P), ("Q", _Q), ("R", _R),
-    ("S", _S), ("T", _T), ("U", _U), ("V", _V), ("W", _W), ("X", _X),
-    ("Y", _Y), ("Z", _Z),
+    ("A", _A),
+    ("B", _B),
+    ("C", _C),
+    ("D", _D),
+    ("E", _E),
+    ("F", _F),
+    ("G", _G),
+    ("H", _H),
+    ("I", _I),
+    ("J", _J),
+    ("K", _K),
+    ("L", _L),
+    ("M", _M),
+    ("N", _N),
+    ("O", _O),
+    ("P", _P),
+    ("Q", _Q),
+    ("R", _R),
+    ("S", _S),
+    ("T", _T),
+    ("U", _U),
+    ("V", _V),
+    ("W", _W),
+    ("X", _X),
+    ("Y", _Y),
+    ("Z", _Z),
 ]:
     _FONT[_char] = _glyph
 
@@ -206,7 +230,7 @@ def _rainbow_codes(n):
     for i in range(n):
         h = i / max(1, n) if n > 1 else 0.0
         r, g, b = colorsys.hsv_to_rgb(h, 1.0, 1.0)
-        codes.append(f"\033[38;2;{int(r*255)};{int(g*255)};{int(b*255)}m")
+        codes.append(f"\033[38;2;{int(r * 255)};{int(g * 255)};{int(b * 255)}m")
     return codes
 
 
@@ -221,8 +245,13 @@ def _color_lines(lines, palette, cycle=False, out=None):
 
 
 RAINBOW_PALETTE = [
-    "\033[38;5;196m", "\033[38;5;208m", "\033[38;5;226m", "\033[38;5;46m",
-    "\033[38;5;39m", "\033[38;5;93m", "\033[38;5;201m",
+    "\033[38;5;196m",
+    "\033[38;5;208m",
+    "\033[38;5;226m",
+    "\033[38;5;46m",
+    "\033[38;5;39m",
+    "\033[38;5;93m",
+    "\033[38;5;201m",
 ]
 GREEN = "\033[38;5;82m"
 CYAN = "\033[38;5;45m"
@@ -243,6 +272,7 @@ def _palette(kind):
 # Art selection and display
 # --------------------------------------------------------------------------
 
+
 def list_pieces():
     return sorted(ART.keys())
 
@@ -259,8 +289,18 @@ def pick_piece(name=None):
     return None, None
 
 
-def show(name=None, text=None, color="rainbow", width=None, center=True,
-         animate=False, frames=20, delay=0.06, out=None, return_lines=False):
+def show(
+    name=None,
+    text=None,
+    color="rainbow",
+    width=None,
+    center=True,
+    animate=False,
+    frames=20,
+    delay=0.06,
+    out=None,
+    return_lines=False,
+):
     """Render and (optionally) print art. Returns the rendered lines."""
     if out is None:
         out = sys.stdout

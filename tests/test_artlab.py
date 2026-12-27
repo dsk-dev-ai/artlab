@@ -1,10 +1,8 @@
 import io
-import sys
 
-import pytest
-
-import artlab.core as core
 from artlab.cli import main
+
+from artlab import core
 
 
 def test_art_library_has_core_pieces():
